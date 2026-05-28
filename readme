@@ -1,0 +1,33 @@
+# hash_etc.sh — File Integrity Monitor
+
+A bash script that monitors `/etc` for unauthorized changes using SHA-256 hashes.
+
+## What it does
+
+- Hashes every file in `/etc` and saves a baseline snapshot
+- Diffs the current state against the baseline to catch added, modified, or removed files
+- Logs any changes with a timestamp to a report file
+
+## Usage
+
+```bash
+sudo bash hash_etc.sh --baseline   # take initial snapshot of /etc
+sudo bash hash_etc.sh --check      # compare current /etc against baseline
+sudo bash hash_etc.sh --report     # view the change log
+```
+
+## Notes to self
+
+- **Run `--baseline` first** before anything else, otherwise `--check` will error out
+- The baseline is **not updated after a check** — changes keep showing up in every `--check` until you re-run `--baseline`
+- `BASELINE_FILE` and `REPORT_FILE` paths are set near the top of the script — update these if the script moves
+- `TEMP_FILE` currently writes to whatever directory you run the script from, not ideal — fix later
+- Needs `sudo` since some files in `/etc` aren't readable by regular users
+- GitHub auth uses a **PAT (Personal Access Token)**, not your account password
+
+## Known issues / future improvements
+
+- [ ] Make paths dynamic instead of hardcoded
+- [ ] Fix `TEMP_FILE` to use an absolute path
+- [ ] Update baseline after each successful check (or add a `--update` flag)
+- [ ] Friendlier report output instead of raw diff format
